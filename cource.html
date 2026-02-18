@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Courses | Edge Computer Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #050a18;
+            --accent-gold: #ffcc00;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--primary-bg);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 5% 120px 5%;
+            overflow-x: hidden;
+        }
+
+        /* --- Scroll Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header --- */
+        .header-content {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .category-title {
+            font-size: 1.6rem;
+            color: var(--accent-gold);
+            margin: 40px 0 25px;
+            border-left: 4px solid var(--accent-gold);
+            padding-left: 15px;
+        }
+
+        /* --- Course Grid & Cards --- */
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .course-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            transition: 0.4s;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .course-card i {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+        }
+
+        .course-card h3 { font-size: 1.3rem; margin-bottom: 10px; }
+        .course-card p { font-size: 0.85rem; color: #bdc3c7; line-height: 1.6; }
+
+        /* --- SAME TABS AS HOME.HTML --- */
+        .nav-tabs {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .nav-tab {
+            text-decoration: none;
+            color: #888;
+            padding: 12px 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-tab i { font-size: 1.2rem; }
+        .nav-tab:hover { color: #fff; transform: translateY(-5px); }
+        .nav-tab.active { color: var(--accent-gold); }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 30%;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        @media (max-width: 600px) {
+            .nav-tabs { width: 95%; justify-content: space-around; padding: 10px 5px; }
+            .nav-tab span { font-size: 0.75rem; }
+            .nav-tab { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-content reveal">
+        <h1>Course Catalogue</h1>
+        <p style="color: #888;">Industry-Ready Skills for a Bright Future</p>
+    </header>
+
+    <div class="category-title reveal">One Year Computer Diploma</div>
+    <div class="course-grid">
+        <div class="course-card reveal"><i class="fas fa-desktop"></i><h3>Fundamentals</h3><p>Architecture, Operating Systems & Troubleshooting.</p></div>
+        <div class="course-card reveal"><i class="fas fa-file-invoice"></i><h3>MS Office Suite</h3><p>Word, PowerPoint, and Outlook Mastery.</p></div>
+        <div class="course-card reveal"><i class="fas fa-table"></i><h3>Advance Excel</h3><p>Macros, VBA, and Data Entry.</p></div>
+        <div class="course-card reveal"><i class="fas fa-calculator"></i><h3>Accounting</h3><p>Tally Prime with GST & Inventory.</p></div>
+        <div class="course-card reveal"><i class="fas fa-globe"></i><h3>Internet Concepts</h3><p>Cyber Security & Digital Payments.</p></div>
+        <div class="course-card reveal"><i class="fas fa-keyboard"></i><h3>Typing</h3><p>Hindi & English Professional Speed.</p></div>
+    </div>
+
+    <div class="category-title reveal">Carrier Build Courses</div>
+    <div class="course-grid">
+        <div class="course-card reveal"><i class="fas fa-brain"></i><h3>AI & Data Science</h3><p>ML, NLP, and Computer Vision.</p></div>
+        <div class="course-card reveal"><i class="fab fa-python"></i><h3>Python</h3><p>Django, Pandas, and Numpy.</p></div>
+        <div class="course-card reveal"><i class="fas fa-code"></i><h3>Software Eng.</h3><p>C, C++, Java, and DSA.</p></div>
+        <div class="course-card reveal"><i class="fab fa-android"></i><h3>Android Dev</h3><p>App Development with Java/Kotlin.</p></div>
+    </div>
+
+    <nav class="nav-tabs">
+        <a href="home.html" class="nav-tab"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="cource.html" class="nav-tab active"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="gallery.html" class="nav-tab"><i class="fas fa-images"></i><span>Gallery</span></a>
+        <a href="about.html" class="nav-tab"><i class="fas fa-user-tie"></i><span>About</span></a>
+        <a href="contact.html" class="nav-tab"><i class="fas fa-envelope"></i><span>Contact</span></a>
+    </nav>
+
+    <script>
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        reveal();
+    </script>
+</body>
+</html>

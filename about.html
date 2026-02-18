@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Edge Computer Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #050a18;
+            --accent-gold: #ffcc00;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--primary-bg);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 5% 140px 5%;
+            overflow-x: hidden;
+        }
+
+        /* --- Background Animation --- */
+        .bg-glow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(255, 204, 0, 0.05), transparent 70%);
+            z-index: -1;
+        }
+
+        /* --- Header --- */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+        }
+
+        /* --- Story Section --- */
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .story-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 35px;
+            border-radius: 25px;
+            border: 1px solid var(--glass-border);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 0.8s all ease;
+        }
+
+        .story-card.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .story-card h2 {
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+        }
+
+        .highlight { color: var(--accent-gold); font-weight: 600; }
+
+        /* --- Address Section --- */
+        .address-box {
+            background: linear-gradient(145deg, rgba(255,204,0,0.05), transparent);
+            border: 1px solid var(--accent-gold);
+            padding: 35px;
+            border-radius: 30px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .address-box i { font-size: 2.5rem; color: var(--accent-gold); margin-bottom: 15px; }
+
+        /* --- FIXED NAVIGATION TABS (HOME STYLE) --- */
+        .nav-tabs {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            z-index: 1000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .nav-tab {
+            text-decoration: none;
+            color: #888;
+            padding: 12px 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-tab i { font-size: 1.2rem; }
+        .nav-tab:hover { color: #fff; transform: translateY(-5px); }
+        .nav-tab.active { color: var(--accent-gold); }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 30%;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 600px) {
+            .nav-tabs { width: 95%; justify-content: space-around; padding: 10px 5px; }
+            .nav-tab span { font-size: 0.75rem; }
+            .nav-tab { padding: 10px; }
+            .header h1 { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header class="header">
+        <h1>About Us</h1>
+        <p style="color: #888;">Our Journey Towards Excellence</p>
+    </header>
+
+    <div class="story-container">
+        <div class="story-card">
+            <h2>The Vision</h2>
+            <p>Edge Computer Education ka sapna tab shuru hua jab humne mehsus kiya ki technology ki duniya tezi se badal rahi hai. Humne Uttarakhand ke <span class="highlight">Almora</span> mein ek aisa platform banaya jahan har student ko premium tech skills mil sakein.</p>
+        </div>
+
+        <div class="story-card">
+            <h2>Our Standards</h2>
+            <p>Hum <span class="highlight">ISO 9001:2015 Certified</span> hain aur <span class="highlight">SITED</span> (Govt. of India) se authorized hain. Humara focus sirf syllabus khatam karna nahi, balki students ko job-ready banana hai.</p>
+        </div>
+
+        <div class="story-card">
+            <h2>The Future</h2>
+            <p>Aaj hum AI, Python, aur Advanced Software Development jaise courses sikha rahe hain. Edge ka har student ek naya innovator banne ki kshamta rakhta hai.</p>
+        </div>
+
+        <div class="address-box story-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h2>Our Campus</h2>
+            <p>Mountview Hotel Chauganpata, Near Sunita,</p>
+            <p>Paltan Bazar, Dharanaula, Almora, Uttarakhand 263601</p>
+            <p style="margin-top: 15px; color: var(--accent-gold); font-weight: 600;">
+                <i class="fas fa-phone"></i> +91 63988 31698
+            </p>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <a href="home.html" class="nav-tab">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+        <a href="cource.html" class="nav-tab">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Courses</span>
+        </a>
+        <a href="gallery.html" class="nav-tab">
+            <i class="fas fa-images"></i>
+            <span>Gallery</span>
+        </a>
+        <a href="about.html" class="nav-tab active">
+            <i class="fas fa-user-tie"></i>
+            <span>About</span>
+        </a>
+        <a href="contact.html" class="nav-tab">
+            <i class="fas fa-envelope"></i>
+            <span>Contact</span>
+        </a>
+    </nav>
+
+    <script>
+        // Scroll Animation Logic
+        function reveal() {
+            var cards = document.querySelectorAll('.story-card');
+            for (var i = 0; i < cards.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = cards[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    cards[i].classList.add('active');
+                }
+            }
+        }
+        window.addEventListener('scroll', reveal);
+        window.onload = reveal;
+    </script>
+</body>
+</html>

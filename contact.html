@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Edge Computer Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #050a18;
+            --accent-gold: #ffcc00;
+            --whatsapp-green: #25d366;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: var(--primary-bg);
+            color: white;
+            height: 100vh; /* Screen height fixed */
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center; /* Content center mein rahega */
+            overflow: hidden; /* Scroll khatam kar diya */
+            position: relative;
+        }
+
+        /* --- Background Glow --- */
+        .bg-glow {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(255, 204, 0, 0.08) 0%, transparent 70%);
+            z-index: -1;
+            filter: blur(40px);
+        }
+
+        /* --- Header --- */
+        .contact-header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .contact-header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 7vw, 3.5rem);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* --- Buttons Container --- */
+        .contact-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            width: 90%;
+            max-width: 380px;
+            animation: fadeInUp 1s ease;
+            z-index: 10;
+        }
+
+        .contact-link {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            padding: 18px 25px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: 0.4s;
+        }
+
+        /* WhatsApp Style */
+        .whatsapp-btn {
+            border-color: var(--whatsapp-green);
+            color: var(--whatsapp-green);
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--whatsapp-green);
+            color: #000;
+            box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+            transform: translateY(-5px);
+        }
+
+        /* Call & Email Style */
+        .call-btn:hover {
+            border-color: var(--accent-gold);
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .call-btn i { color: var(--accent-gold); }
+
+        /* --- NAVIGATION TABS (FIXED BOTTOM) --- */
+        .nav-tabs {
+            position: fixed;
+            bottom: 30px; /* Niche se fixed distance */
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            z-index: 1000;
+            width: max-content;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-tab {
+            text-decoration: none;
+            color: #888;
+            padding: 10px 18px;
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            transition: 0.3s;
+        }
+
+        .nav-tab i { font-size: 1.1rem; }
+        .nav-tab:hover { color: #fff; }
+        .nav-tab.active { color: var(--accent-gold); }
+
+        /* Gold underline for active tab */
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            width: 25px;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 8px var(--accent-gold);
+        }
+
+        @keyframes fadeInDown { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            .nav-tabs { width: 92%; justify-content: space-around; bottom: 20px; }
+            .nav-tab { padding: 8px; }
+            .nav-tab span { font-size: 0.7rem; }
+            .contact-header { margin-bottom: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <header class="contact-header">
+        <h1>Contact</h1>
+        <p style="color: #888;">Get in touch instantly</p>
+    </header>
+
+    <div class="contact-container">
+        <a href="https://wa.me/916398831698" class="contact-link whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i>
+            <span>WhatsApp Chat</span>
+        </a>
+
+        <a href="tel:+916398831698" class="contact-link call-btn">
+            <i class="fas fa-phone-alt"></i>
+            <span>Direct Call</span>
+        </a>
+
+        <a href="mailto:info@edgealmora.com" class="contact-link call-btn">
+            <i class="fas fa-envelope"></i>
+            <span>Email Us</span>
+        </a>
+    </div>
+
+    <nav class="nav-tabs">
+        <a href="home.html" class="nav-tab">
+            <i class="fas fa-home"></i><span>Home</span>
+        </a>
+        <a href="cource.html" class="nav-tab">
+            <i class="fas fa-graduation-cap"></i><span>Courses</span>
+        </a>
+        <a href="gallery.html" class="nav-tab">
+            <i class="fas fa-images"></i><span>Gallery</span>
+        </a>
+        <a href="about.html" class="nav-tab">
+            <i class="fas fa-user-tie"></i><span>About</span>
+        </a>
+        <a href="contact.html" class="nav-tab active">
+            <i class="fas fa-envelope"></i><span>Contact</span>
+        </a>
+    </nav>
+
+</body>
+</html>

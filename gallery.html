@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | Edge Computer Education</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-bg: #050a18;
+            --accent-gold: #ffcc00;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--primary-bg);
+            color: white;
+            min-height: 100vh;
+            padding: 40px 5% 120px 5%; /* Space for bottom tabs */
+            overflow-x: hidden;
+        }
+
+        /* --- Scroll Reveal Animation --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- Header Styling --- */
+        .header-content {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 3.5rem);
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-content p {
+            color: #bdc3c7;
+            margin-top: 10px;
+        }
+
+        /* --- Gallery Grid --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px; /* Fixed height for consistent look */
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+            filter: grayscale(20%); /* Subtle grayscale */
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1); /* Zoom effect */
+            filter: grayscale(0%); /* Remove grayscale on hover */
+        }
+
+        .gallery-item-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover .gallery-item-overlay {
+            transform: translateY(0);
+        }
+
+        /* --- SAME TABS AS HOME.HTML & COURSES.HTML --- */
+        .nav-tabs {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+        }
+
+        .nav-tab {
+            text-decoration: none;
+            color: #888;
+            padding: 12px 20px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .nav-tab i { font-size: 1.2rem; }
+        .nav-tab:hover { color: #fff; transform: translateY(-5px); }
+        .nav-tab.active { color: var(--accent-gold); }
+
+        .nav-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            width: 30%;
+            height: 3px;
+            background: var(--accent-gold);
+            border-radius: 10px;
+            box-shadow: 0 0 10px var(--accent-gold);
+        }
+
+        @media (max-width: 600px) {
+            .nav-tabs { width: 95%; justify-content: space-around; padding: 10px 5px; }
+            .nav-tab span { font-size: 0.75rem; }
+            .nav-tab { padding: 10px; }
+            .header-content h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header-content reveal">
+        <h1>Our Gallery</h1>
+        <p>Glimpses of Edge Computer Education</p>
+    </header>
+
+    <div class="gallery-grid">
+        <div class="gallery-item reveal">
+            <img src="pic1.jpg" alt="Institute View 1">
+            <div class="gallery-item-overlay">Classroom Environment</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic2.jpg" alt="Institute View 2">
+            <div class="gallery-item-overlay">Practical Session</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic3.jpg" alt="Institute View 3">
+            <div class="gallery-item-overlay">Student Interaction</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic4.jpg" alt="Institute View 4">
+            <div class="gallery-item-overlay">Computer Lab</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic5.jpg" alt="Institute View 5">
+            <div class="gallery-item-overlay">Certificates & Awards</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic6.jpg" alt="Institute View 6">
+            <div class="gallery-item-overlay">Seminar & Workshops</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic7.jpg" alt="Institute View 7">
+            <div class="gallery-item-overlay">Coding Challenge</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic8.jpg" alt="Institute View 8">
+            <div class="gallery-item-overlay">Student Achievements</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic9.jpg" alt="Institute View 9">
+            <div class="gallery-item-overlay">Faculty & Mentors</div>
+        </div>
+        <div class="gallery-item reveal">
+            <img src="pic10.jpg" alt="Institute View 10">
+            <div class="gallery-item-overlay">Campus Life</div>
+        </div>
+    </div>
+
+    <nav class="nav-tabs">
+        <a href="home.html" class="nav-tab"><i class="fas fa-home"></i><span>Home</span></a>
+        <a href="cource.html" class="nav-tab"><i class="fas fa-graduation-cap"></i><span>Courses</span></a>
+        <a href="gallery.html" class="nav-tab active"><i class="fas fa-images"></i><span>Gallery</span></a>
+        <a href="about.html" class="nav-tab"><i class="fas fa-user-tie"></i><span>About</span></a>
+        <a href="contact.html" class="nav-tab"><i class="fas fa-envelope"></i><span>Contact</span></a>
+    </nav>
+
+    <script>
+        // Scroll Reveal Animation (Same as previous pages)
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100; // Element visible when 100px from top of viewport
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Initial check on load
+        reveal();
+    </script>
+</body>
+</html>
